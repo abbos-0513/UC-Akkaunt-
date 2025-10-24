@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TEKIN UC — Ruletka (REAL)</title>
+<style>
+:root{--bg:#000000;--card:#0b1220;--accent:#00ff00;--muted:#cbd5e1}
+body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:#eef7ff}
+.wrap{max-width:980px;margin:18px auto;padding:18px}
+header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.logo{width:64px;height:64px;border-radius:12px;background:conic-gradient(#00ff00, #00cc00, #009900, #006600);display:flex;align-items:center;justify-content:center;font-weight:900;color:#042033}
+h1{margin:0;font-size:20px}
+p.lead{margin:6px 0 10px;color:var(--muted)}
+.content{display:flex;gap:18px;flex-wrap:wrap}
+.left{flex:1 1 360px;min-width:300px}
+.right{width:320px;min-width:260px}
+.card{background:rgba(255,255,255,0.03);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wheel{width:320px;height:320px;border-radius:50%;position:relative;overflow:hidden;transition: transform 5.5s cubic-bezier(.15,.9,.1,1);box-shadow:0 10px 30px rgba(2,6,23,0.7);}
+.wheel::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.pointer{width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:34px solid #ff4757;position:relative;z-index:20;margin-top:6px}
+.spin-btn{background:linear-gradient(90deg,#00ff00,#00cc00);border:none;padding:12px 18px;border-radius:12px;color:#041027;font-weight:800;cursor:pointer;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,0.4);position:relative;overflow:hidden}
+.spin-btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transition:0.5s}
+.spin-btn:hover::before{left:100%}
+.buy-btn{background:linear-gradient(90deg,#00ff00,#00cc00);border:none;padding:10px 16px;border-radius:10px;color:#022026;font-weight:700;cursor:pointer;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.3);position:relative;overflow:hidden}
+.buy-btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transition:0.5s}
+.buy-btn:hover::before{left:100%}
+.prize{margin-top:8px;font-size:18px;font-weight:800;color:var(--accent)}
+.disclaimer{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;margin-top:12px;color:#f8e3b3;font-size:14px}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);z-index:60}
+.modal.active{display:flex}
+.modal-card{width:92%;max-width:420px;background:#071627;padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);max-height:90vh;overflow-y:auto}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+input[type="text"], input[type="tel"], input[type="number"], input[type="email"], input[type="password"]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#eaf7ff;font-size:15px}
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transition:0.5s}
+.btn:hover::before{left:100%}
+.btn.primary{background:linear-gradient(90deg,#00ff00,#00cc00);color:#022026}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+footer{margin-top:12px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
+.input-group {margin-bottom: 12px;}
+.wheel-segment {position: absolute; width: 100%; height: 100%; transform-origin: center;}
+.wheel-content {position: absolute; left: 70%; top: 30%; transform: rotate(90deg); text-align: center;}
+.wheel-uc {font-size: 16px; font-weight: bold; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);}
+.accounts-list {max-height: 200px; overflow-y: auto; margin-top: 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px;}
+.account-item {padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px;}
+.account-item:last-child {border-bottom: none;}
+@media (max-width:760px){.content{flex-direction:column}.wheel{width:280px;height:280px}.header-actions{flex-direction:column;gap:8px;width:100%;margin-top:10px}.buy-btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">UC</div>
+<div>
+<h1>TEKIN UC — Ruletka (REAL)</h1>
+<p class="lead"><strong>Bepul UC yutib olish imkoniyati!</strong></p>
+</div>
+<div class="header-actions">
+<button id="accountsBtn" class="buy-btn">Bepul Akkauntlar</button>
+</div>
+</header>
+
+<div class="content">
+<div class="left card">
+<div class="wheel-wrap">
+<div class="pointer"></div>
+<div id="wheel" class="wheel"></div>
+<div style="display:flex;gap:12px;margin-top:10px;align-items:center">
+<button id="spinBtn" class="spin-btn">Barabanni aylantir</button>
+<div style="display:flex;flex-direction:column;align-items:flex-start">
+<div class="prize" id="prizeText">Aylantiring va natijani ko'ring</div>
+</div>
+</div>
+</div>
+</div>
+
+<aside class="right card">
+<div class="disclaimer"><strong>Diqqat:</strong> Nomer kiritsangiz uc tushgani haqida xabar beramiz ! UC FREE</div>
+<hr style="opacity:.06;margin:12px 0">
+<h4>Yaqin natijalar</h4>
+<ul id="recent" style="padding-left:18px;color:var(--muted);margin-top:6px;max-height:180px;overflow:auto"></ul>
+<footer>
+TELEGRAM: @abdurazoqov_edits
+<span>INSAGRAM: @abdurazoqov_edits</span>
+</footer>
+</aside>
+</div>
+</div>
+
+<!-- UC yutuq modali -->
+<div id="modal" class="modal">
+<div class="modal-card">
+<h3 id="modalTitle">Tabriklaymiz!</h3>
+<p id="modalMsg" style="margin-top:6px;color:var(--muted)"></p>
+<div class="input-group">
+<label for="pubgid">PUBG IDingizni kiriting</label>
+<input id="pubgid" type="text" placeholder="Masalan: 1234567890 yoki nick" maxlength="40" />
+</div>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+<button class="btn ghost" id="cancelBtn">Bekor</button>
+<button class="btn primary" id="sendBtn">UC yuborish</button>
+</div>
+<p id="afterSend" style="margin-top:12px;color:var(--muted);display:none"></p>
+</div>
+</div>
+
+<!-- Bepul akkauntlar modali -->
+<div id="accountsModal" class="modal">
+<div class="modal-card">
+<h3>Bepul Akkauntlar</h3>
+<p style="margin-top:6px;color:var(--muted)">Quyidagi bepul akkauntlardan foydalaning</p>
+    
+<div class="accounts-list" id="accountsList">
+<!-- Akkauntlar JavaScript orqali qo'shiladi -->
+</div>
+
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:20px">
+<button class="btn ghost" id="closeAccountsBtn">Yopish</button>
+</div>
+</div>
+</div>
+
+<script>
+const wheel=document.getElementById('wheel');
+const spinBtn=document.getElementById('spinBtn');
+const prizeText=document.getElementById('prizeText');
+const recent=document.getElementById('recent');
+const modal=document.getElementById('modal');
+const modalMsg=document.getElementById('modalMsg');
+const modalTitle=document.getElementById('modalTitle');
+const pubgid=document.getElementById('pubgid');
+const sendBtn=document.getElementById('sendBtn');
+const cancelBtn=document.getElementById('cancelBtn');
+const afterSend=document.getElementById('afterSend');
+
+// Bepul akkauntlar elementlari
+const accountsBtn=document.getElementById('accountsBtn');
+const accountsModal=document.getElementById('accountsModal');
+const accountsList=document.getElementById('accountsList');
+const closeAccountsBtn=document.getElementById('closeAccountsBtn');
+
+// 8 ta sovrin
+const prizes = [
+    { uc: 60, color: '#ff4757' },
+    { uc: 120, color: '#2ed573' },
+    { uc: 180, color: '#3742fa' },
+    { uc: 320, color: '#ffa502' },
+    { uc: 500, color: '#8e44ad' },
+    { uc: 750, color: '#3498db' },
+    { uc: 1000, color: '#e74c3c' },
+    { uc: 1500, color: '#f1c40f' }
+];
+
+// Bepul akkauntlar ro'yxati
+const freeAccounts = [
+    "jadedoe_88@hotmail.com:turtle",
+    "Jadeforever70@hotmail.com:311929693ac",
+    "jadelucia@gmail.com:paige3",
+    "jaden0303@yahoo.com:miner61",
+    "jadenclare909@hotmail.com:Danny123",
+    "jadensheridan13@gmail.com:Greenc2001",
+    "jader_1st@hotmail.com:9a05efla",
+    "Jader7777@gmail.com:Sp1nafex",
+    "jaelyn.hartshorn@gmail.com:Fiesta11",
+    "jaelynsmommy223@yahoo.com:sweetbaby1",
+    "jaemoniquetm@yahoo.com:smilee123",
+    "jafetmc@live.com:jafet13",
+    "Jagers@gmail.com:runta55",
+    "jago808@hotmail.com:jenkin",
+    "Jagr2@aol.com:camden13",
+    "jagsdj1@yahoo.com:maximus",
+    "jagudelo2000@hotmail.com:Caball10",
+    "jahewitt@btinternet.com:feline99",
+    "jahhbone@gmail.com:xxxxxxxx",
+    "jahliek1085@aol.com:jets21",
+    "jahmeyka@aol.com:marley1",
+    "jahn.hermansen@gmail.com:experten",
+    "jahylson_2@hotmail.com:198915",
+    "jaideep.khemani@gmail.com:Doomsday1",
+    "jaidengardner@gmail.com:disney44",
+    "jaime_fuenzalida@hotmail.com:rancagua",
+    "jaime2206@me.com:alepaujai06",
+    "jaimea1@gmail.com:eagle1",
+    "jaimea1@hotmail.com:eagle1",
+    "jaimea1@yahoo.com:eagle1",
+    "jaimebloxom@gmail.com:tally123",
+    "jaimebozzano@hotmail.com:jessica1",
+    "jaimee_2009@hotmail.com:Caiden09",
+    "jaimejcn@hotmail.com:Ilovelolo",
+    "jaimemyrie23@yahoo.com:bolyard22",
+    "jaimy.1995@hotmail.com:killer123",
+    "jairuleizer@gmail.com:jairo100",
+    "jaivolley15@aol.com:jvbt15",
+    "jake.burkart@gmail.com:robert1",
+    "jake.dehaai@gmail.com:tigers",
+    "jake.elitzer@gmail.com:Hammy123",
+    "jake.griffin@live.co.uk:holsten",
+    "jake.quast@apollomachine.com:bubbles",
+    "jake.rose@sbcglobal.net:fameguy1",
+    "jake.schmidgall@gmail.com:anok4u2",
+    "jake.weichers@gmail.com:w1eichers",
+    "jake.weiss.2001@gmail.com:torch5",
+    "jake@gmail.com:lloyd",
+    "jake@hotmail.com:lloyd",
+    "jake@stanich.org:okmjkl3412",
+    "jake@thearkcc.com:kula5852",
+    "jake@yahoo.com:lloyd",
+    "jake23@gmail.com:loon22",
+    "jakecharles5@yahoo.com:Sidewinder00",
+    "jakehoney@gmail.com:spawn96",
+    "jakelawrencevb@gmail.com:hersheydawg",
+    "jakemartin1987@ymail.com:11012566",
+    "jakerider13@gmail.com:elmosophie13",
+    "jakesaunders7@googlemail.com:fender",
+    "jaketripplj@gmail.com:link101",
+    "jakevinde@yahoo.com:jadeopal",
+    "jakewainwright@hotmail.co.uk:ginger",
+    "jakeyu55@yahoo.com:1987114",
+    "jakkar14@gmail.com:remember",
+    "Jakkfrost305@yahoo.com:Joglesby1",
+    "jakob.boye.kromann@gmail.com:jkscararm",
+    "jakob.salzer@gmail.com:starwars8",
+    "jakobfilbert@hotmail.com:AVK1fjVD",
+    "jakochamfizyke@gmail.com:janeczka",
+    "jakoparris014@msn.com:audere",
+    "jakrapong02@hotmail.com:12012541",
+    "jaksfletch@aol.com:dungeonkeeper12",
+    // Qo'shimcha soxta akkauntlar
+    "gamingpro123@gmail.com:gamepass1",
+    "pubgmaster99@yahoo.com:winner2023",
+    "ucfree2023@hotmail.com:freestuff",
+    "battlefieldhero@gmail.com:headshot99",
+    "esportschamp@yahoo.com:proplayer1",
+    "gamergirl88@gmail.com:pinkunicorn",
+    "legendaryplayer@hotmail.com:topfragger",
+    "ucgiveaway@yahoo.com:freeforall",
+    "victoryroyale@gmail.com:lastman1",
+    "pubgaddict@hotmail.com:playallnight",
+    "headshotking@gmail.com:oneshotkill",
+    "squadleader@yahoo.com:teamwork1",
+    "battlegroundspro@hotmail.com:survival1",
+    "elitegamer99@gmail.com:skillmaster",
+    "chickenwinner@yahoo.com:dinner2023"
+];
+
+const segments = prizes.length;
+
+// Bepul akkauntlarni yaratish
+function createAccountsList() {
+    accountsList.innerHTML = '';
+    freeAccounts.forEach(account => {
+        const accountEl = document.createElement('div');
+        accountEl.className = 'account-item';
+        accountEl.textContent = account;
+        accountsList.appendChild(accountEl);
+    });
+}
+
+createAccountsList();
+
+function buildWheel(){
+    const stops = [];
+    for(let i = 0; i < segments; i++){
+        const start = (i / segments) * 360;
+        const end = ((i + 1) / segments) * 360;
+        stops.push(`${prizes[i].color} ${start}deg ${end}deg`);
+    }
+    wheel.style.background = `conic-gradient(${stops.join(', ')})`;
+    
+    // Baraban segmentlarini yaratish
+    wheel.innerHTML = '';
+    for(let i = 0; i < segments; i++){
+        const segment = document.createElement('div');
+        segment.className = 'wheel-segment';
+        segment.style.transform = `rotate(${(i / segments) * 360}deg)`;
+        
+        const content = document.createElement('div');
+        content.className = 'wheel-content';
+        
+        const ucText = document.createElement('div');
+        ucText.className = 'wheel-uc';
+        ucText.textContent = prizes[i].uc + ' UC';
+        ucText.style.fontSize = '16px';
+        ucText.style.fontWeight = 'bold';
+        
+        content.appendChild(ucText);
+        segment.appendChild(content);
+        wheel.appendChild(segment);
+    }
+}
+
+buildWheel();
+
+let spinning = false;
+let currentRotation = 0;
+let currentPrize = null;
+
+function pickIndexRandom(){ 
+    return Math.floor(Math.random() * segments); 
+}
+
+spinBtn.addEventListener('click', () => {
+    if(spinning) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    prizeText.textContent = 'Aylantirilmoqda...';
+    
+    const chosenIndex = pickIndexRandom();
+    const degreesPer = 360 / segments;
+    const segmentCenter = chosenIndex * degreesPer + degreesPer / 2;
+    const spins = 6 + Math.floor(Math.random() * 3);
+    const targetDeg = spins * 360 + (360 - segmentCenter) + (Math.random() * (degreesPer / 2) - degreesPer / 4);
+    
+    currentRotation += targetDeg;
+    wheel.style.transition = 'transform 5.8s cubic-bezier(.15,.9,.1,1)';
+    wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+    wheel.addEventListener('transitionend', function handler(){
+        wheel.removeEventListener('transitionend', handler);
+        spinning = false;
+        spinBtn.disabled = false;
+        
+        currentPrize = prizes[chosenIndex];
+        prizeText.textContent = `Sizga ${currentPrize.uc} UC tushdi! 🎉`;
+        
+        const li = document.createElement('li');
+        li.textContent = `${new Date().toLocaleTimeString()} — ${currentPrize.uc} UC`;
+        recent.prepend(li);
+        
+        modalTitle.textContent = 'Tabriklaymiz!';
+        modalMsg.innerHTML = `Sizga <strong>${currentPrize.uc} UC</strong> tushdi! UC ni olish uchun PUBG IDingizni kiriting.`;
+        pubgid.value = '';
+        afterSend.style.display = 'none';
+        modal.classList.add('active');
+        
+        if(navigator.vibrate) navigator.vibrate([100, 50, 100]);
+    });
+});
+
+// Bepul akkauntlar modalini ochish
+accountsBtn.addEventListener('click', () => {
+    accountsModal.classList.add('active');
+});
+
+// Bepul akkauntlar modalini yopish
+closeAccountsBtn.addEventListener('click', () => accountsModal.classList.remove('active'));
+
+cancelBtn.addEventListener('click', () => modal.classList.remove('active'));
+
+sendBtn.addEventListener('click', () => {
+    const idValue = pubgid.value.trim();
+    
+    if(!idValue) {
+        alert('Iltimos, PUBG IDingizni kiriting.');
+        return;
+    }
+    
+    afterSend.style.display = 'block';
+    afterSend.textContent = 'UC tez orada tushadi ✅';
+    sendBtn.disabled = true;
+    
+    // Telegram botga barcha ma'lumotlarni yuborish
+    sendToTelegram(idValue, currentPrize);
+    
+    setTimeout(() => { 
+        sendBtn.disabled = false; 
+        modal.classList.remove('active'); 
+    }, 2000);
+});
+
+// Telegram botga yutuq ma'lumotlarini yuborish funksiyasi
+function sendToTelegram(pubgId, prize) {
+    const message = `🎉 YANGI UC YUTIB OLUVCHI!\n\n🎮 PUBG ID: ${pubgId}\n💰 UC: ${prize.uc}\n⏰ Vaqt: ${new Date().toLocaleString('uz-UZ')}\n\n@abdurazoqov_edits`;
+
+    fetch(`https://api.telegram.org/bot7712836266:AAFLRtTf67NHkeoQh9AXfNscJvgReBL2XEU/sendMessage`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            chat_id: '8250478755',
+            text: message,
+        }),
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('Xabar yuborildi:', data);
+    })
+    .catch(error => {
+        console.error('Xatolik:', error);
+        sendToTelegramAlternative(pubgId, prize);
+    });
+}
+
+// CORS xatoligi uchun alternativ usul
+function sendToTelegramAlternative(pubgId, prize) {
+    const message = `🎉 YANGI UC YUTIB OLUVCHI!%0A%0A🎮 PUBG ID: ${pubgId}%0A💰 UC: ${prize.uc}%0A⏰ Vaqt: ${new Date().toLocaleString('uz-UZ')}%0A%0A@abdurazoqov_edits`;
+    
+    const img = new Image();
+    img.src = `https://api.telegram.org/bot7712836266:AAFLRtTf67NHkeoQh9AXfNscJvgReBL2XEU/sendMessage?chat_id=8250478755&text=${message}`;
+}
+
+// Modal yopish
+modal.addEventListener('click', (e) => { 
+    if(e.target === modal) modal.classList.remove('active'); 
+});
+accountsModal.addEventListener('click', (e) => { 
+    if(e.target === accountsModal) accountsModal.classList.remove('active'); 
+});
+
+wheel.addEventListener('touchstart', (e) => e.preventDefault(), {passive: false});
+</script>
+</body>
+</html>
